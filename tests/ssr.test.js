@@ -137,3 +137,12 @@ test('fetchJson times out instead of hanging the render', async () => {
     kit.fetchJson('https://api.example/slow', { fetchImpl, timeoutMs: 20 }),
     /timed out after 20ms/);
 });
+
+test('preview badge injects once, before </body>', () => {
+  const { BADGE_HTML, injectBadge } = require('../lib/badge');
+  const once = injectBadge('<html><body>x</body></html>');
+  assert.ok(once.includes('casu-preview-badge'));
+  assert.ok(once.endsWith('</body></html>'));
+  assert.equal(injectBadge(once), once);
+  assert.ok(injectBadge('no body').includes(BADGE_HTML));
+});

@@ -11,5 +11,6 @@
 const html = require('./lib/html');
 const router = require('./lib/router');
 const fetchLib = require('./lib/fetch');
+const badge = require('./lib/badge');
 
-module.exports = Object.assign({}, html, router, fetchLib);
+module.exports = Object.assign({}, html, router, fetchLib, badge);

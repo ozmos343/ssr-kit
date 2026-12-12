@@ -38,6 +38,10 @@ a page built on this kit promises:
   bootstrap (shared `casuconsulto-theme` key, dark default), title,
   description, the full og/twitter set (1200x630 image), alternate
   links, your body. plus `escapeHtml`, `endpointLinks`.
+- `lib/badge.js` — `BADGE_HTML` + `injectBadge(html)`: the
+  shared preview badge for the prod/preview toggle (dec 12
+  2026, ssr layer is the router). byte-identical mirror of
+  deploy-budget `service/toggle.py`; keep them identical.
 - `lib/fetch.js` — `fetchJson(url, {timeoutMs, fetchImpl})` with a
   4s default timeout and a `FetchError` that says what actually
   happened. injectable fetch, because tests shouldn't need a network.

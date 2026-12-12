@@ -6,14 +6,17 @@ oz called it: no prebaked assets, content is entries + manifest in a
 database rendered on demand, prebaking belongs at the cdn edge cache
 — not committed in repos. dumb clients get data via endpoints linked
 from the page source itself. this kit is that doctrine, minus the
-copy-paste each new page would otherwise start with.
+copy-paste each new page would otherwise start with. copy-paste is
+how you get eleven slightly different religions; this is the one
+church, such as it is.
 
 ## the contract
 
 a page built on this kit promises:
 
 - **full html on arrival.** no js required to read it. js enhances
-  (toggles, charts), never gatekeeps.
+  (toggles, charts), never gatekeeps. a page that needs a script to
+  confess its contents is a hostage note.
 - **its data endpoints are linked from its source** —
   `<link rel="alternate">` for json/csv/txt, plus visible links in
   the prose. a client with no browser still finds the data.
@@ -21,11 +24,15 @@ a page built on this kit promises:
   (usually a 307 to the canonical api endpoint).
 - **edge cache, not repo cache.** rendered pages ship
   `s-maxage` + `stale-while-revalidate`; the cdn holds the copy.
-  error pages ship `no-store` so an outage never gets cached.
+  error pages ship `no-store` so an outage never gets cached —
+  nobody wants yesterday's fire preserved in amber.
 - **honest failure.** upstream down means a readable 502 with
-  endpoint links. never fake entries, never a blank 500.
+  endpoint links. never fake entries, never a blank 500. if the
+  kitchen is closed, the sign says so; it does not serve cardboard
+  and call it dinner.
 - **everything from an api goes through `escapeHtml`.** no field is
-  "probably fine".
+  "probably fine". "probably fine" is how the `<script>` tag gets
+  tenure.
 
 ## what's in the box
 
@@ -41,7 +48,9 @@ a page built on this kit promises:
 - `lib/badge.js` — `BADGE_HTML` + `injectBadge(html)`: the
   shared preview badge for the prod/preview toggle (dec 12
   2026, ssr layer is the router). byte-identical mirror of
-  deploy-budget `service/toggle.py`; keep them identical.
+  deploy-budget `service/toggle.py`; keep them identical. two copies,
+  one truth, and the truth is enforced by vigilance, which is to say
+  by whoever edits second and feels the shame.
 - `lib/fetch.js` — `fetchJson(url, {timeoutMs, fetchImpl})` with a
   4s default timeout and a `FetchError` that says what actually
   happened. injectable fetch, because tests shouldn't need a network.
@@ -96,9 +105,10 @@ serving as files; only rewrite the routes you mean to render.
 **deploy trap, learned the loud way elsewhere:** if a static
 `index.html` already sits at a path you're rewriting to the
 function, vercel's filesystem may win over the rewrite and the old
-prebaked page keeps serving. when you cut a route over, rename the
-static file (keep it as a fallback at another path if you like) and
-curl the live url to prove the function answered.
+prebaked page keeps serving, smiling, like nothing happened. when you
+cut a route over, rename the static file (keep it as a fallback at
+another path if you like) and curl the live url to prove the function
+answered. trust is not a verification strategy.
 
 ## first consumer
 
@@ -115,4 +125,5 @@ node --test 'tests/*.test.js'
 
 fixture data only; nothing touches the network or prod. tests ship
 in the repo (oz, dec 11) — if you run a check on this code, the
-check lives here.
+check lives here, where the next person can find it instead of
+reinventing it from vibes.

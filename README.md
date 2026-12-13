@@ -46,7 +46,7 @@ a page built on this kit promises:
   description, the full og/twitter set (1200x630 image), alternate
   links, your body. plus `escapeHtml`, `endpointLinks`.
 - `lib/badge.js` — `BADGE_HTML` + `injectBadge(html)`: the
-  shared preview badge for the prod/preview toggle (dec 12
+  shared development badge ("(under development)" pill) for the prod/development toggle (dec 12
   2026, ssr layer is the router). byte-identical mirror of
   deploy-budget `service/toggle.py`; keep them identical. two copies,
   one truth, and the truth is enforced by vigilance, which is to say

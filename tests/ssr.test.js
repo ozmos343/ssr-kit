@@ -143,6 +143,11 @@ test('development badge injects once, before </body>', () => {
   const once = injectBadge('<html><body>x</body></html>');
   assert.ok(once.includes('casu-preview-badge'));
   assert.ok(once.includes('>(under development)</a>'));
+  // oz dec 13 2026: fixed bottom-right, out of flow, no added scroll
+  assert.ok(BADGE_HTML.includes('position:fixed'));
+  assert.ok(BADGE_HTML.includes('right:max(10px,env(safe-area-inset-right))'));
+  assert.ok(BADGE_HTML.includes('bottom:max(10px,env(safe-area-inset-bottom))'));
+  assert.ok(!BADGE_HTML.includes('left:'));
   assert.ok(!once.includes('>preview</a>'));
   assert.ok(once.endsWith('</body></html>'));
   assert.equal(injectBadge(once), once);
